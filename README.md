@@ -35,15 +35,21 @@ With the PD controller alone, roll and yaw settle up to 2.6 arcsec off. The turn
 
 The panel feels the pressure P of the light on the side that faces the Sun, with normal n, area A and specular coefficient Cs:
 
-$$\mathbf F = -PA\,(\hat{\mathbf n}\cdot\hat{\mathbf X})\Big[(1-C_s)\,\hat{\mathbf X} + 2C_s\,(\hat{\mathbf n}\cdot\hat{\mathbf X})\,\hat{\mathbf n}\Big]$$
+```math
+\mathbf F = -PA\,(\hat{\mathbf n}\cdot\hat{\mathbf X})\Big[(1-C_s)\,\hat{\mathbf X} + 2C_s\,(\hat{\mathbf n}\cdot\hat{\mathbf X})\,\hat{\mathbf n}\Big]
+```
 
 The torque about the orbit normal then has a simple form, where r is the arm to the centre of pressure and ψ the angle from the Sun line to the panel axis:
 
-$$T = r\,P\,A\,(1+C_s)\,\sin\psi\,|\sin\psi|$$
+```math
+T = r\,P\,A\,(1+C_s)\,\sin\psi\,|\sin\psi|
+```
 
 The closed loop is a rigid body with three wheels and the control law
 
-$$\boldsymbol\tau = -K_p\,\boldsymbol\theta - K_d\,(\boldsymbol\omega-\boldsymbol\omega_{\mathrm{ref}}) + \boldsymbol\omega\times\mathbf h_w$$
+```math
+\boldsymbol\tau = -K_p\,\boldsymbol\theta - K_d\,(\boldsymbol\omega-\boldsymbol\omega_{\mathrm{ref}}) + \boldsymbol\omega\times\mathbf h_w
+```
 
 with Kp = 500 Nm/rad and Kd = 10 000 Nms/rad; the last term is the optional feed-forward. If a wheel reaches its torque or power limit, all three commands are scaled together, so the torque keeps its direction.
 
@@ -57,7 +63,7 @@ run('tests/run_tests.m')
 addpath tests, run_tests('long')     % also flies the closed loop to saturation
 ```
 
-It runs in MATLAB or GNU Octave. In Octave the tests take under a minute and the long one about four. The figures and animations are drawn from `results/` in Python:
+It runs in MATLAB or GNU Octave, and GitHub runs the short tests in MATLAB at every push. In Octave the tests take under a minute and the long one about four. The figures and animations are drawn from `results/` in Python:
 
 ```bash
 pip install -r graphics/requirements.txt
